@@ -27,7 +27,7 @@ h2{font-size:var(--fs-l);line-height:1.3;margin:24px 0 8px;font-weight:700}
 h3{font-size:var(--fs);margin:0}
 p{margin:0 0 8px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .in{display:grid;grid-template-columns:repeat(5,auto);padding-inline:8px}
+nav .in{display:grid;grid-template-columns:repeat(6,auto);padding-inline:8px}
 nav a{text-align:center;padding:11px 2px 9px;font-size:13px;white-space:nowrap;min-height:42px;color:var(--sub);text-decoration:none;font-weight:600;border-bottom:2px solid transparent}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--bar)}
 main{padding-block:14px 72px}
@@ -82,6 +82,12 @@ form{display:grid;gap:10px}form .two{display:grid;grid-template-columns:1fr 1fr;
 .sim{display:flex;flex-wrap:wrap;gap:8px}.sim a{color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:9px 14px}
 .act{display:flex;gap:8px;margin:12px 0}.act button{flex:1}
 #msg{position:fixed;left:16px;right:16px;bottom:18px;max-width:440px;margin:auto;background:var(--ink);color:var(--bg);border-radius:var(--r);padding:12px 16px;display:none;z-index:9}
+#tray:not(:empty){position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:8px var(--pad) calc(8px + env(safe-area-inset-bottom))}#tray:not(:empty)~#msg{bottom:76px}#tray>div{max-width:728px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}#tray span{font-size:var(--fs-s);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#tray a{display:grid;place-items:center;background:var(--act);color:var(--onact);text-decoration:none;font-weight:600;font-size:13px;border-radius:var(--r);min-height:40px;padding:0 16px}
+/* 비교 화면 */
+.cw{display:grid;gap:0 12px;grid-template-columns:repeat(var(--n),minmax(0,1fr));font-size:13px;line-height:1.45;border-bottom:1px solid var(--line);padding:8px 0 9px}.cw>span{grid-column:1/-1;font-size:var(--fs-s);color:var(--sub);margin-bottom:3px}.cw small{line-height:1.4}.cw .t i{display:block;height:7px;border-radius:4px;background:var(--bar)}.cw .t{background:var(--panel);border-radius:4px;margin:3px 0 4px}.cw b{font-weight:600}.cw .tag{margin-top:2px}
+.ch{position:sticky;top:43px;z-index:4;background:var(--bg)}.ch a{font-weight:600;color:var(--ink);text-decoration:none;display:block}.ch button{border:0;background:none;padding:0;min-height:32px;font-size:var(--fs-s);color:var(--sub);text-decoration:underline;text-align:left}
+.hits{display:grid;margin-top:4px}.hits button{border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:42px;padding:6px 2px;font-size:13.5px}.hits small{display:inline;margin-left:8px}
+.df{margin:0;padding:0;list-style:none}.df li{padding:3px 0}
 .src,.s.src{font-size:11.5px;color:var(--sub);margin-top:18px}main a{color:var(--link)}
 .idx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.idx a{display:grid;grid-template-columns:26px minmax(0,1fr);gap:1px 10px;align-content:start;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none}.idx svg{width:24px;height:24px;grid-row:span 2;fill:none;stroke:var(--bar);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.idx b{font-weight:600;font-size:14px;line-height:1.35}.idx span{font-size:12px;color:var(--sub);line-height:1.4}
 .grp{font-size:12px;font-weight:600;color:var(--sub);margin:20px 0 7px}
@@ -114,8 +120,9 @@ form{display:grid;gap:10px}form .two{display:grid;grid-template-columns:1fr 1fr;
 @media(min-width:700px){.idx{grid-template-columns:repeat(3,minmax(0,1fr))}.f{grid-template-columns:repeat(4,minmax(0,1fr))}.row,.row.taste{grid-template-columns:120px minmax(0,1fr) 120px}.name{font-size:22px}}
 </style></head><body>
 <header><div class="in"><svg width="18" height="22" viewBox="0 0 30 36" aria-hidden="true"><path d="M8 2h14l-1 8c4 3 5 6 5 9 0 6-5 9-8 10v3h5v3H7v-3h5v-3c-3-1-8-4-8-10 0-3 1-6 5-9z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 18h18c0 5-5 8-9 8s-9-3-9-8z" fill="currentColor"/></svg><h1>위스키</h1></div></header>
-<nav><div class="in"><a href="#find" id="n-find">검색</a><a href="#study" id="n-study">정보</a><a href="#check" id="n-check">가격 판정</a><a href="#log" id="n-log">내 기록</a><a href="#wish" id="n-wish">추가 목록</a></div></nav>
+<nav><div class="in"><a href="#find" id="n-find">검색</a><a href="#study" id="n-study">정보</a><a href="#cmp" id="n-cmp">비교</a><a href="#check" id="n-check">가격 판정</a><a href="#log" id="n-log">내 기록</a><a href="#wish" id="n-wish">추가 목록</a></div></nav>
 <main class="in" id="app"><p class="s">위스키 정보를 불러오는 중입니다.</p></main>
+<div id="tray"></div>
 <div id="msg" role="status"></div>
 <script src="data.js"></script>
 <script>
@@ -126,9 +133,9 @@ const RG={kr:'국내 소매',bar:'국내 술집',jp:'일본',df:'면세점',tw:'
 const TY={malt:'스카치 싱글몰트',blend:'스카치 블렌디드',jp:'일본',tw:'대만',us:'미국',ie:'아일랜드',etc:'그 밖의 나라'},TN=['단맛','과일','건과일·셰리','오크·향신료','스모키','바디감','오크 떫은맛'],TO=[5,0,6,1,2,3,4],FEEL=['달다','과일','셰리','바닐라','쌉쌀하다','맵다','연기','짭짤하다','부드럽다','독하다'];
 const D={w:[],s:{},m:{},by:{}},DAY=864e5;
 let db=null,dbState='wait',mine={prices:[],tastings:[],wish:[],flags:{}};
-const ST={q:'',type:'',band:'',taste:'',sort:'',mode:'buy',reg:'kr',star:0,c:{id:'',reg:'kr',price:'',vol:700}};
+const ST={q:'',type:'',band:'',taste:'',sort:'',mode:'buy',reg:'kr',star:0,cmp:[],c:{id:'',reg:'kr',price:'',vol:700}};
 try{Object.assign(ST,JSON.parse(localStorage.getItem('wk')||'{}'),{q:'',star:0})}catch{}
-const keep=()=>{try{localStorage.setItem('wk',JSON.stringify({mode:ST.mode,type:ST.type,band:ST.band,taste:ST.taste,sort:ST.sort}))}catch{}};
+const keep=()=>{try{localStorage.setItem('wk',JSON.stringify({mode:ST.mode,type:ST.type,band:ST.band,taste:ST.taste,sort:ST.sort,cmp:ST.cmp}))}catch{}};
 const nf=n=>Math.round(n).toLocaleString('ko-KR'),won=n=>nf(n)+'원',r100=n=>Math.round(n/100)*100,r1000=n=>Math.round(n/1000)*1000;
 const money=(p,c)=>c==='USD'?'$'+p.toLocaleString('ko-KR'):nf(p)+UNIT[c];
 const ym=d=>d.slice(0,4)+'.'+d.slice(5,7),ts=d=>{const[a,b,c]=d.split('-').map(Number);return new Date(a,b-1,c||1).getTime()};
@@ -160,13 +167,13 @@ const score=w=>myStar(w)||pred(w)[0];
 const fitTag=w=>{const m=myStar(w),n=m||pred(w)[0];return!n?'':`<span class="st1${m?' me':''}" role="img" aria-label="${m?'내 별점':'예상 별점'} ${n}점">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`};
 
 function find(){app.innerHTML=`<label for="q" class="s">한글, 영문, 일본어, 초성(ㅂㅂㄴ)으로 찾습니다.</label><input id="q" type="search" placeholder="예: 발베니 12, 山崎, ㅈㄴㅇㅋ" autocomplete="off" value="${esc(ST.q)}">
-<div class="f"><select id="f-type" aria-label="종류"><option value="">모든 종류</option>${Object.entries(TY).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}<option value="like">별 4개 이상</option></select>
+<div class="f"><select id="f-type" aria-label="종류"><option value="">모든 종류</option>${Object.entries(TY).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}<option value="ed">에디션·한정판</option><option value="like">별 4개 이상</option></select>
 <select id="f-band" aria-label="가격대"><option value="">모든 가격</option><option value="0">10만원 미만</option><option value="1">10만~20만원</option><option value="2">20만~50만원</option><option value="3">50만원 이상</option></select>
 <select id="f-taste" aria-label="맛"><option value="">모든 맛</option><option value="0">달콤함</option><option value="1">과일</option><option value="2">셰리</option><option value="4">스모키</option><option value="x">연기 없음</option></select>
 <select id="f-sort" aria-label="정렬"><option value="">브랜드순</option><option value="lo">가격 낮은순</option><option value="hi">가격 높은순</option></select></div><p class="s" id="cnt" style="margin:12px 0 0"></p><ul class="list" id="ls"></ul>`;
  for(const k of['type','band','taste','sort']){const e=$('#f-'+k);e.value=ST[k];e.onchange=()=>{ST[k]=e.value;keep();rows()}}
  $('#q').oninput=e=>{ST.q=e.target.value;rows()};rows()}
-function rows(){const a=D.w.filter(w=>{if(!hitAll(w,ST.q))return false;if(ST.type&&(ST.type==='like'?score(w)<4:w.type!==ST.type))return false;if(ST.taste&&(ST.taste==='x'?w.t[4]>0:w.t[+ST.taste]<(ST.taste==='4'?3:4)))return false;if(ST.band){const b=base(w,'kr');if(!b)return false;const n=b.m<1e5?0:b.m<2e5?1:b.m<5e5?2:3;if(n!=ST.band)return false}return true});if(ST.sort){const v=w=>base(w,'kr')?.m||0;a.sort((x,y)=>ST.sort==='lo'?v(x)-v(y):v(y)-v(x))}
+function rows(){const a=D.w.filter(w=>{if(!hitAll(w,ST.q))return false;if(ST.type&&(ST.type==='like'?score(w)<4:ST.type==='ed'?!w.ed:w.type!==ST.type))return false;if(ST.taste&&(ST.taste==='x'?w.t[4]>0:w.t[+ST.taste]<(ST.taste==='4'?3:4)))return false;if(ST.band){const b=base(w,'kr');if(!b)return false;const n=b.m<1e5?0:b.m<2e5?1:b.m<5e5?2:3;if(n!=ST.band)return false}return true});if(ST.sort){const v=w=>base(w,'kr')?.m||0;a.sort((x,y)=>ST.sort==='lo'?v(x)-v(y):v(y)-v(x))}
  $('#cnt').textContent=`${a.length}종 · 금액은 국내 기준가입니다.${pred(D.w[0])[0]?' 별은 내 취향 예상입니다.':''}`;
  $('#ls').innerHTML=a.map(w=>{const b=base(w,'kr');return`<li><a href="#${w.id}"><b>${esc(w.ko)}</b><span class="pr">${b?won(r100(b.m)):'<span class="s">국내가 확인 못 함</span>'}</span><span class="s">${esc(w.line)}</span><span style="text-align:right">${fitTag(w)}</span></a></li>`}).join('')||`<li class="box"><p>찾는 위스키가 없습니다.${ST.type||ST.band||ST.taste?' 위의 조건을 풀어 보시거나, 나중에 추가할 목록에 담아 두세요.':' 나중에 추가할 목록에 담아 두세요.'}</p>${ST.q.trim()?`<button class="btn" type="button" id="w-add">'${esc(ST.q.trim())}' 추가 목록에 담기</button>`:''}</li>`;const e=$('#w-add');if(e)e.onclick=()=>wishAdd(ST.q.trim(),'')}
 
@@ -175,7 +182,7 @@ const noteB=w=>`<p class="sum">${esc(w.nt[3])}</p><dl class="fl">${['향','첫�
 const wordB=w=>`<details><summary>맛 단어 풀이</summary><dl>${w.tags.map(t=>`<dt>${esc(t)}</dt><dd>${esc(D.gl[t])}</dd>`).join('')}</dl></details>`;
 const foodB=w=>`<h2>어울리는 안주</h2><ul class="food">${w.pair.map(k=>D.p[k]).map(([a,b])=>`<li><b>${esc(a)}</b><br><span class="s">${esc(b)}</span></li>`).join('')}</ul>`;
 const bk=w=>w.id.split('-')[0];
-const brandB=w=>{const b=D.b[bk(w)],a=D.w.filter(x=>bk(x)===bk(w));return`<h2>${esc(b[0])}, 무엇이 유명한가요?</h2><p class="s">${esc(b[1])}</p><p>${esc(b[2])}</p><p><b>고르는 법</b> ${esc(b[3])}</p><p><b>유명한 연산과 배치</b> ${esc(b[4])}</p>${a.length>1?`<table><tr><th>같은 브랜드</th><th>국내 기준가</th></tr>${a.map(x=>[x,base(x,'kr')?.m||0]).sort((p,q)=>p[1]-q[1]).map(([x,m])=>`<tr><td>${x===w?`<b>${esc(x.ko)}</b>`:`<a href="#${x.id}">${esc(x.ko)}</a>`}</td><td>${m?won(r100(m)):'확인 못 함'}</td></tr>`).join('')}</table>`:''}`};
+const brandB=w=>{const b=D.b[bk(w)],a=D.w.filter(x=>bk(x)===bk(w));return`<h2>${esc(b[0])}, 무엇이 유명한가요?</h2><p class="s">${esc(b[1])}</p><p>${esc(b[2])}</p><p><b>고르는 법</b> ${esc(b[3])}</p><p><b>유명한 연산과 배치</b> ${esc(b[4])}</p>${a.length>1?`<table><tr><th>같은 브랜드</th><th>국내 기준가</th></tr>${a.map(x=>[x,base(x,'kr')?.m||0]).sort((p,q)=>!p[1]-!q[1]||p[1]-q[1]).map(([x,m])=>`<tr><td>${x===w?`<b>${esc(x.ko)}</b>`:`<a href="#${x.id}">${esc(x.ko)}</a>`}</td><td>${m?won(r100(m)):'확인 못 함'}</td></tr>`).join('')}</table>`:''}`};
 const cutB=b=>`<div class="cut"><div><span>싼 편</span><b>${won(b.cheap)}</b>이하</div><div><span>기준가</span><b>${won(r100(b.m))}</b>${b.n>1?b.n+'곳 중앙값':'1곳 가격'}</div><div><span>비싼 편</span><b>${won(b.dear)}</b>이상</div></div>`;
 /* 현지 통화와 원화를 함께 적습니다. 원화로만 확인한 면세가는 오늘 환율로 달러를 계산합니다 */
 const both=(k,reg)=>{const c=CUR[reg];return c==='KRW'?won(r100(k)):`${c==='USD'?'$'+Math.round(k/D.m.rates.USD).toLocaleString('ko-KR'):nf(r10(k/D.m.rates[c]))+UNIT[c]}<small>${won(r100(k))}</small>`};
@@ -195,7 +202,7 @@ function detail(w){const buy=ST.mode==='buy',b=base(w,'kr'),fl=mine.flags[w.id]|
  const drink=`<h2>어떤 맛인가요?</h2>${noteB(w)}${tasteB(w)}${wordB(w)}${w.vs?`<p style="margin-top:14px">${esc(w.vs)}</p>`:'<p></p>'}<p><b>${esc(w.how)}</b>로 드시는 편을 권합니다.</p>${foodB(w)}`;
  const fit=`<h2>${myStar(w)?'내 별점':'내 취향 예상'}</h2><p>${fitTag(w)}</p><p>${myStar(w)?'직접 남기신 별점입니다.':esc(wa(pred(w)[1]))||'아직 취향 기록이 없습니다.'}</p>${myStar(w)?'':'<p class="s">좋아하거나 싫어한다고 표시한 위스키와 맛 등급을 견줘 짐작한 별점입니다. 별점을 많이 남기실수록 정확해집니다.</p>'}`;
  const bar=`<h2>술집에서 한 잔 가격</h2>${barB(w)}`;
- app.innerHTML=`<a class="back" href="#find">← 목록</a><p class="s" style="margin:0">${TY[w.type]} · ${esc(w.area)}</p><div class="name">${esc(w.ko)}</div><p class="s">${esc(w.en)}<br>${esc(w.alt)}</p><p class="line">${esc(w.line)}</p>
+ app.innerHTML=`<a class="back" href="#find">← 목록</a><p class="s" style="margin:0">${TY[w.type]} · ${esc(w.area)}${w.ed?` <span class="tag">${esc(w.ed)}</span>`:''}</p><div class="name">${esc(w.ko)}</div><p class="s">${esc(w.en)}<br>${esc(w.alt)}</p><p class="line">${esc(w.line)}</p><button class="btn2" type="button" id="cmpb" style="width:100%"></button>
 <div class="seg" id="md"><button type="button" data-m="buy" aria-pressed="${buy}">살 때</button><button type="button" data-m="drink" aria-pressed="${!buy}">마실 때</button></div>
 ${buy?price+brandB(w)+drink+fit+bar:drink+fit+brandB(w)+bar}
 <h2>기본 정보</h2><dl><dt>숙성</dt><dd>${w.age?w.age+'년 이상':'숙성 연수 표기 없음'}</dd><dt>도수</dt><dd>${w.abv?w.abv+'%':'병이나 배치마다 다르거나 확인 못 함. 라벨을 봐 주세요'}</dd><dt>숙성 통</dt><dd>${esc(w.cask)}</dd><dt>향과 맛</dt><dd>${w.tags.map(esc).join(', ')}</dd></dl>
@@ -207,6 +214,7 @@ ${buy?price+brandB(w)+drink+fit+bar:drink+fit+brandB(w)+bar}
  $$('#md button').forEach(e=>e.onclick=()=>{ST.mode=e.dataset.m;keep();detail(w);});
  if(buy){const dr=()=>{$$('#rg button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.r===ST.reg));chart(w)};$$('#rg button').forEach(e=>e.onclick=()=>{ST.reg=e.dataset.r;dr()});dr();$('#go').onclick=()=>{ST.c={...ST.c,id:w.id,vol:w.vol,price:''}}}
  $$('[data-f]').forEach(e=>e.onclick=()=>save(async()=>{const cur={own:false,want:false,...(mine.flags[w.id]||{})};cur[e.dataset.f]=!cur[e.dataset.f];await db.doc('flags/'+w.id).set({own:!!cur.own,want:!!cur.want,...(cur.pref?{pref:cur.pref}:{})});mine.flags[w.id]=cur;e.setAttribute('aria-pressed',cur[e.dataset.f]);toast('저장했습니다.')}));
+ const cb=$('#cmpb'),cs=()=>{const on=ST.cmp.includes(w.id);cb.textContent=on?'비교에서 빼기':'비교에 담기';cb.setAttribute('aria-pressed',on)};cb.onclick=()=>{cmpSet(w.id);cs()};cs();
  $('#more').onclick=()=>wishAdd(w.ko,'정보 보강');ST.star=0;stars();priceForm($('#fp'),w);mylog(w);
  $$('#feel button').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
  $('#ft').onsubmit=e=>{e.preventDefault();const memo=$('#t-memo').value.trim(),on=$$('#feel [aria-pressed=true]'),feel=on.map(b=>b.textContent);if(!ST.star&&!memo&&!feel.length)return toast('별점, 느낀 맛, 메모 가운데 하나를 넣어 주세요.');save(async()=>{await add('tastings',{w:w.id,star:ST.star,feel,memo,place:$('#t-place').value.trim(),date:today()});$('#ft').reset();on.forEach(b=>b.setAttribute('aria-pressed',false));ST.star=0;stars();mylog(w);toast('시음 기록을 저장했습니다.')})}}
@@ -247,6 +255,32 @@ function chart(w){const reg=ST.reg,o=obs(w).filter(x=>x.reg===reg),box=$('#ch');
   s+=shop.map(x=>`<circle cx="${X(ts(x.date))}" cy="${V(Y(x))}" r="5.5" fill="${x.my?'var(--bg)':'var(--dot)'}" stroke="${x.my?'var(--dot)':'var(--bg)'}" stroke-width="${x.my?3:2}"/>`).join('');svg.innerHTML=s;
   svg.onpointermove=svg.onpointerdown=e=>{const r=svg.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let n=null,bd=1e9;for(const x of o){const d=Math.hypot(X(ts(x.date))-px,V(Y(x))-py);if(d<bd)bd=d,n=x}if(bd>60){tip.style.display='none';return}const nx=X(ts(n.date)),ny=V(Y(n));tip.innerHTML=`${ym(n.date)} ${esc(n.place)}<br><b>${money(n.price,n.cur)}</b>${unit!=='KRW'?(n.cur==='KRW'?` (약 $${Math.round(n.k/D.m.rates.USD)})`:` (약 ${won(r100(n.k))})`):''}`;tip.style.display='block';tip.style.left=Math.max(0,Math.min(W-tip.offsetWidth,nx-tip.offsetWidth/2))+'px';tip.style.top=(ny-tip.offsetHeight-12<0?ny+12:ny-tip.offsetHeight-12)+'px'};svg.onpointerleave=()=>tip.style.display='none'};
  chart.ro?.disconnect();chart.ro=new ResizeObserver(draw);chart.ro.observe(svg)}
+
+/* 비교: 세 병까지 담아 나란히 봅니다 */
+const cmpSet=id=>{if(ST.cmp.includes(id))ST.cmp=ST.cmp.filter(i=>i!==id);else if(ST.cmp.length>2)return toast('세 병까지 비교할 수 있습니다. 비교 화면에서 하나를 빼 주세요.');else ST.cmp=[...ST.cmp,id];keep();tray()};
+const tray=()=>{const h=location.hash.slice(1),e=$('#tray');e.innerHTML=ST.cmp.length&&(!h||h==='find'||D.by[h])?`<div><span>비교 ${ST.cmp.length}종: ${ST.cmp.map(i=>esc(D.by[i].ko)).join(', ')}</span><a href="#cmp">${ST.cmp.length>1?'비교하기':'더 고르기'}</a></div>`:''};
+const DW=['더 답니다','과일 맛이 더 진합니다','건포도 같은 셰리 맛이 더 진합니다','나무와 향신료 맛이 더 강합니다','연기 맛이 더 강합니다','더 묵직합니다','더 떫습니다'],DN=['단맛','과일 맛','셰리 맛','나무와 향신료 맛','연기 맛','묵직함','떫은맛'];
+/* 등급이 두 칸 넘게 벌어지는 맛과, 값과 도수의 차이를 문장으로 만듭니다 */
+function diffs(a){const o=[],nm=l=>l.map(w=>`<b>${esc(w.ko)}</b>`).join(', ')+' 쪽이';
+ const T=TO.map(i=>{const v=a.map(w=>w.t[i]),x=Math.max(...v);return{i,g:x-Math.min(...v),l:a.filter(w=>w.t[i]===x)}}).filter(d=>d.g>1).sort((p,q)=>q.g-p.g).slice(0,3);
+ const G=new Map();for(const d of T){const k=d.l.map(w=>w.id).join();G.has(k)?G.get(k).push(d):G.set(k,[d])}for(const g of G.values())o.push(g.length>1?`${nm(g[0].l)} ${g.map(d=>DN[d.i]).join(', ')} 모두 더 강합니다.`:`${nm(g[0].l)} ${DW[g[0].i]}.`);if(!T.length)o.push('맛 등급은 서로 비슷합니다. 아래의 향과 끝맛에서 차이를 보세요.');
+ const p=a.map(w=>[w,base(w,'kr')]).filter(x=>x[1]).map(([w,b])=>[w,b.m/w.vol]).sort((x,y)=>x[1]-y[1]);
+ if(p.length>1){const r=p.at(-1)[1]/p[0][1],q=Math.round((r-1)*100);o.push(q<7?'국내 값은 거의 같습니다.':`국내 값은 ${nm([p[0][0]])} 가장 쌉니다. ${esc(p.at(-1)[0].ko)}의 값은 같은 양으로 ${q<100?q+'% 더 높습니다':'약 '+r.toFixed(1)+'배입니다'}.`)}
+ const ab=a.filter(w=>w.abv).sort((x,y)=>y.abv-x.abv);if(ab.length>1&&ab[0].abv-ab.at(-1).abv>=5)o.push(`${nm([ab[0]])} 도수가 가장 높아 더 독하게 느껴집니다.`);return o}
+function cmp(){const a=ST.cmp.map(i=>D.by[i]),n=a.length,row=(k,f)=>`<div class="cw"><span>${k}</span>${a.map((w,i)=>`<div>${f(w,i)}</div>`).join('')}</div>`,no='<span class="s">확인 못 함</span>';
+ const vols=new Set(a.map(w=>w.vol)).size>1,price=r=>{const b=a.map(w=>base(w,r));if(!b.some(Boolean))return'';const u=b.map((x,i)=>x?x.m/a[i].vol:1/0),m=Math.min(...u),hi=Math.max(...u.filter(isFinite)),many=b.filter(Boolean).length>1;
+  return row(RG[r],(w,i)=>{if(!b[i])return no;const[p,s]=both(b[i].m,r).split('<small>');return`<b>${p}</b>${s?'<small>'+s:''}${vols?`<small>${w.vol}ml</small>`:''}${many&&u[i]===m&&hi>m*1.02?'<span class="tag g">가장 쌈</span>':''}`})};
+ app.innerHTML=`<h2 style="margin-top:6px">위스키 비교</h2>${n<3?`<label for="m-q">${n?'한 병 더 담기':'비교할 위스키를 담아 주세요. 세 병까지 됩니다.'}<input id="m-q" type="search" autocomplete="off" placeholder="예: 발베니 12, ㄱㄹㅍㄷ"></label><div class="hits" id="m-l"></div>`:''}
+${n?`<div style="--n:${n};margin-top:8px"><div class="cw ch">${a.map(w=>`<div><a href="#${w.id}">${esc(w.ko)}</a><button type="button" data-x="${w.id}" aria-label="${esc(w.ko)} 빼기">빼기</button></div>`).join('')}</div>
+${n>1?`<h2>무엇이 다른가요?</h2><ul class="df">${diffs(a).map(t=>`<li>${t}</li>`).join('')}</ul>`:'<p class="s" style="margin-top:12px">한 병을 더 담으시면 차이를 알려 드립니다.</p>'}
+<h2>맛</h2>${TO.map(i=>row(TN[i],w=>`<div class="t"><i style="width:${w.t[i]*20}%"></i></div>${w.t[i]} <small style="display:inline">${D.sc[i][w.t[i]]}</small>`)).join('')}${['향','첫맛','끝맛'].map((k,i)=>row(k,w=>esc(w.nt[i]))).join('')}${row('한마디로',w=>esc(w.nt[3]))}${a.some(w=>score(w))?row('내 별점과 취향 예상',w=>fitTag(w)):''}${row('어울리는 안주',w=>w.pair.map(k=>esc(D.p[k][0])).join('<br>'))}
+<h2>가격</h2>${['kr','df','jp','tw','th'].map(price).join('')||'<p class="s">확인한 가격이 없습니다.</p>'}<p class="s" style="margin-top:8px">최근 1년 가격의 가운데 값입니다.${vols?' 병 크기가 서로 달라 같은 양으로 맞춰 가장 싼 쪽을 표시했습니다.':''}</p>
+<h2>기본 정보</h2>${row('종류와 산지',w=>`${TY[w.type]}<small>${esc(w.area)}</small>`)}${row('숙성',w=>w.age?w.age+'년 이상':'표기 없음')}${row('도수',w=>w.abv?w.abv+'%':no)}${row('숙성 통',w=>esc(w.cask))}
+<button class="btn2" type="button" id="m-c" style="width:100%;margin-top:16px">모두 빼기</button></div>`:`<h2>이렇게 비교해 보세요</h2><div class="sim">${[['balvenie-12','balvenie-classic'],['jw-blue','jw-green'],['yamazaki-12','hakushu-nv']].map(l=>`<a href="#cmp=${l.join('.')}">${l.map(i=>esc(D.by[i].ko)).join(' / ')}</a>`).join('')}</div>`}`;
+ $$('[data-x]').forEach(b=>b.onclick=()=>{cmpSet(b.dataset.x);cmp()});const c=$('#m-c');if(c)c.onclick=()=>{ST.cmp=[];keep();cmp();scrollTo(0,0)};
+ const q=$('#m-q');if(q)q.oninput=()=>{const t=q.value.trim(),l=t?D.w.filter(w=>!ST.cmp.includes(w.id)&&hitAll(w,t)):[];
+  $('#m-l').innerHTML=l.slice(0,8).map(w=>{const b=base(w,'kr');return`<button type="button" data-a="${w.id}">${esc(w.ko)}<small>${b?won(r100(b.m)):''}</small></button>`}).join('')+(l.length>8?`<p class="s" style="margin-top:6px">${l.length}종 가운데 8종입니다. 이름을 더 넣어 주세요.</p>`:t&&!l.length?'<p class="s" style="margin-top:6px">찾는 위스키가 없습니다.</p>':'');
+  $$('[data-a]').forEach(b=>b.onclick=()=>{cmpSet(b.dataset.a);cmp()})}}
 
 function check(){const c=ST.c;app.innerHTML=`<h2 style="margin-top:6px">지금 본 가격, 싼 편인가요?</h2><form id="fc"><label for="c-w">위스키<input id="c-w" list="wl" autocomplete="off" placeholder="이름을 입력해 고르세요" value="${esc(c.id?D.by[c.id].ko:c.txt||'')}"><datalist id="wl">${D.w.map(w=>`<option value="${esc(w.ko)}">`).join('')}</datalist></label><div class="sim" id="sg"></div>
 <div class="two"><label for="c-reg">어디인가요?<select id="c-reg">${regOpt(c.reg)}</select></label><label for="c-cur">통화<select id="c-cur">${curOpt(c.cur||CUR[c.reg])}</select></label></div><div class="two">${numF('c-price','가격',c.price,STEP[c.cur||CUR[c.reg]])}${numF('c-vol','용량(ml)',c.vol,c.reg==='bar'?5:50)}</div></form><div id="cr" aria-live="polite"></div>
@@ -314,9 +348,9 @@ const rows0=()=>{if($('#ls'))rows()};
 const refresh=()=>{const h=location.hash.slice(1);if(h==='log')return log();if(h==='wish'){if(!$('#w-name')?.value&&!$('#w-memo')?.value)wish();return}const w=D.by[h];if(w){mylog(w);const fl=mine.flags[w.id]||{};$$('[data-f]').forEach(e=>e.setAttribute('aria-pressed',!!fl[e.dataset.f]));if($('#ch')&&mine.prices.some(x=>x.w===w.id))chart(w)}};
 /* 처음 한 번 여는 설정 주소: #my=좋아함.좋아함!싫어함.싫어함 */
 const setup=()=>{const m=decodeURIComponent(location.hash).match(/^#my=([\w.-]*)!([\w.-]*)$/);if(!m||dbState!=='ok')return;save(async()=>{for(const[p,l]of[[1,m[1]],[-1,m[2]]])for(const i of l.split('.'))if(D.by[i]){const f=mine.flags[i]||{},v={own:!!f.own,want:!!f.want,pref:p};await db.doc('flags/'+i).set(v);mine.flags[i]=v}history.replaceState(null,'','#find');route();toast('내 취향을 저장했습니다.')})};
-function route(){const h=location.hash.slice(1),w=D.by[h],v=w?'find':h.startsWith('study')?'study':['check','log','wish'].includes(h)?h:'find';for(const k of['find','study','check','log','wish'])$('#n-'+k).toggleAttribute('aria-current',false),k===v&&$('#n-'+k).setAttribute('aria-current','page');w?detail(w):v==='study'?study(h.slice(6)):v==='wish'?wish():v==='check'?check():v==='log'?log():find()}
+function route(){const g=location.hash.match(/^#cmp=([\w.-]+)$/);if(g){ST.cmp=[...new Set(g[1].split('.'))].filter(i=>D.by[i]).slice(0,3);keep();history.replaceState(null,'','#cmp')}const h=location.hash.slice(1),w=D.by[h],v=w?'find':h.startsWith('study')?'study':['cmp','check','log','wish'].includes(h)?h:'find';for(const k of['find','study','cmp','check','log','wish'])$('#n-'+k).toggleAttribute('aria-current',false),k===v&&$('#n-'+k).setAttribute('aria-current','page');w?detail(w):v==='study'?study(h.slice(6)):v==='cmp'?cmp():v==='wish'?wish():v==='check'?check():v==='log'?log():find();tray()}
 let pos={},last=location.hash;addEventListener('hashchange',()=>{pos[last]=route.y||0;last=location.hash;route();setup();scrollTo(0,/^#?(find)?$/.test(last)?pos[last]||0:0)});addEventListener('scroll',()=>route.y=scrollY,{passive:true});
-function load(){const j=window.DATA;if(!j){app.innerHTML='<p class="box">위스키 정보를 불러오지 못했습니다. 화면을 닫고 다시 열어 주세요.</p>';return false}D.m=j.meta;D.sc=j.scale;D.gl=j.gloss;D.s=j.sources;D.p=j.pairs;D.b=j.brands;D.t=j.study;D.w=j.whiskies;const o=j.order;for(const w of D.w){w.key=norm([w.ko,w.en,w.alt,w.area,TY[w.type],w.tags.join(''),D.b[bk(w)][0],D.b[bk(w)][1]].join(' '));D.by[w.id]=w}D.w.sort((a,b)=>o.indexOf(bk(a))-o.indexOf(bk(b)));return true}
+function load(){const j=window.DATA;if(!j){app.innerHTML='<p class="box">위스키 정보를 불러오지 못했습니다. 화면을 닫고 다시 열어 주세요.</p>';return false}D.m=j.meta;D.sc=j.scale;D.gl=j.gloss;D.s=j.sources;D.p=j.pairs;D.b=j.brands;D.t=j.study;D.w=j.whiskies;const o=j.order;for(const w of D.w){w.key=norm([w.ko,w.en,w.alt,w.area,TY[w.type],w.tags.join(''),D.b[bk(w)][0],D.b[bk(w)][1],w.ed?'에디션 한정판 '+w.ed:''].join(' '));D.by[w.id]=w}ST.cmp=(Array.isArray(ST.cmp)?ST.cmp:[]).filter(i=>D.by[i]).slice(0,3);D.w.sort((a,b)=>o.indexOf(bk(a))-o.indexOf(bk(b)));return true}
 async function start(d){if(!load())return;if(d?.ST)Object.assign(ST,d.ST);route();if(d?.v)for(const[i,v]of d.v){const e=document.getElementById(i);if(e&&!/^(q|f-|c-)/.test(i)){e.value=v;const o=e.closest('details');if(o&&v)o.open=true}}if(d?.star&&$('#stars')){ST.star=d.star;stars()}connect()}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({ST:{...ST,star:0},star:ST.star,v:$$('input[id],select[id],textarea[id]').map(e=>[e.id,e.value])}));
 hot?.ready?hot.ready(start):start(hot?.data);
